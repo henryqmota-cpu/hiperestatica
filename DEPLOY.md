@@ -1,4 +1,4 @@
-# Guia de Publicação — `hipestatica.com.br`
+# Guia de Publicação — `hiperestatica.com.br`
 
 Este projeto é uma aplicação estática em **React + TypeScript + Vite + Tailwind CSS v4**. Após o build, todos os arquivos prontos para publicação ficam na pasta `dist/`.
 
@@ -44,11 +44,11 @@ Os artefatos estáticos serão gerados em `dist/`.
    - **Build command**: `npm run build`
    - **Build output directory**: `dist`
 4. Após o deploy, acesse **Custom domains → Set up a custom domain** e adicione:
-   - `hipestatica.com.br`
-   - `www.hipestatica.com.br`
+   - `hiperestatica.com.br`
+   - `www.hiperestatica.com.br`
 5. **DNS (Registro.br → Cloudflare)**:
    - Se os nameservers do domínio apontarem para a Cloudflare, os registros CNAME/ALIAS e o certificado SSL são configurados automaticamente.
-   - Recomenda-se criar uma **Redirect Rule** redirecionando `www.hipestatica.com.br/*` → `https://hipestatica.com.br/$1` (HTTP 301).
+   - Recomenda-se criar uma **Redirect Rule** redirecionando `www.hiperestatica.com.br/*` → `https://hiperestatica.com.br/$1` (HTTP 301).
 
 ---
 
@@ -58,9 +58,9 @@ Os artefatos estáticos serão gerados em `dist/`.
 2. Configurações detectadas automaticamente:
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
-3. Em **Project Settings → Domains**, adicione `hipestatica.com.br` e `www.hipestatica.com.br`.
+3. Em **Project Settings → Domains**, adicione `hiperestatica.com.br` e `www.hiperestatica.com.br`.
 4. **DNS no Registro.br** (ou provedor DNS atual):
-   - Registro `A` para `@` (`hipestatica.com.br`) apontando para `76.76.21.21`
+   - Registro `A` para `@` (`hiperestatica.com.br`) apontando para `76.76.21.21`
    - Registro `CNAME` para `www` apontando para `cname.vercel-dns.com`
 
 ---
@@ -71,7 +71,7 @@ Os artefatos estáticos serão gerados em `dist/`.
 2. Configurações de build:
    - **Build command**: `npm run build`
    - **Publish directory**: `dist`
-3. Em **Domain management → Add custom domain**, cadastre `hipestatica.com.br`.
+3. Em **Domain management → Add custom domain**, cadastre `hiperestatica.com.br`.
 4. **DNS no Registro.br**:
    - Registro `A` para `@` apontando para o IP do load balancer da Netlify (`75.2.60.5`)
    - Registro `CNAME` para `www` apontando para `<seu-site>.netlify.app`
@@ -81,7 +81,7 @@ Os artefatos estáticos serão gerados em `dist/`.
 
 ## 4. Checklist Pós-Publicação
 
-- [ ] Confirmar HTTPS ativo em `https://hipestatica.com.br`
-- [ ] Confirmar redirecionamento de `www.hipestatica.com.br` para `https://hipestatica.com.br`
+- [ ] Confirmar HTTPS ativo em `https://hiperestatica.com.br`
+- [ ] Confirmar redirecionamento de `www.hiperestatica.com.br` para `https://hiperestatica.com.br`
 - [ ] Testar o Laboratório Hiperestático e o Diagnóstico Guiado em desktop e celular
 - [ ] Validar os links oficiais (`@engenheiroestrutural` no Instagram/WhatsApp e `@engenheirodeestruturas` no YouTube)

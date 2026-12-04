@@ -28,8 +28,8 @@ export interface ProfileConfig {
 }
 
 export const PROFILE: ProfileConfig = {
-  brandName: 'Hipestática',
-  domain: 'hipestatica.com.br',
+  brandName: 'Hiperestática',
+  domain: 'hiperestatica.com.br',
   tagline:
     'Engenharia Estrutural de Precisão — Rigor Acadêmico, Experiência Pública e Didática Aplicada.',
   location: 'Manaus, AM • Atendimento presencial no Amazonas e remoto para todo o Brasil',
