@@ -15,7 +15,7 @@ Edite `src/data/profile.ts` caso queira ajustar dados de contato ou registro pro
 
 ## 2. Build Local de Produção
 
-No diretório do projeto (`c:\Users\Mota\hipestatica`):
+No diretório do projeto (`c:\Users\Mota\hiperestatica`):
 
 ```bash
 npm install

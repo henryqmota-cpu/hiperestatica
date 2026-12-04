@@ -22,3 +22,6 @@ pnpm-debug.log*
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Scripts locais
+git-push.bat
