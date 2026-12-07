@@ -8,6 +8,8 @@ import {
   Scale,
   ShieldCheck,
 } from 'lucide-react';
+import perfilFoto from '../assets/perfil.jpg';
+import { PROFILE } from '../data/profile';
 
 interface Milestone {
   index: string;
@@ -105,7 +107,8 @@ export function CredentialsSection() {
       className="bg-slate-50 py-20 sm:py-24 lg:py-28 border-b border-slate-200"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Section Header */}
+        {/* Editorial Section Header + Foto de Perfil */}
+        <div className="flex flex-col-reverse gap-10 md:flex-row md:items-center md:justify-between">
         <div className="max-w-3xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
             01 // TRAJETÓRIA &amp; AUTORIDADE
@@ -121,6 +124,33 @@ export function CredentialsSection() {
             desempenho mensurável, formação sólida na UFAM e responsabilidade técnica exercida na
             prática.
           </p>
+        </div>
+
+          <figure className="mx-auto w-48 shrink-0 sm:w-56 md:mx-0 lg:w-64">
+            <div className="relative rounded-lg border border-slate-200 bg-white p-2 shadow-xs">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-1 rounded-t-lg bg-amber-500"
+              />
+              <img
+                src={perfilFoto}
+                alt={PROFILE.engineerName}
+                width={300}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                className="block aspect-[3/4] w-full rounded-md object-cover object-top"
+              />
+            </div>
+            <figcaption className="mt-3 text-center md:text-left">
+              <span className="block text-base font-bold text-slate-900">
+                {PROFILE.engineerName}
+              </span>
+              <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                Engenheiro Civil • Estruturas (UFAM)
+              </span>
+            </figcaption>
+          </figure>
         </div>
 
         {/* Triple 1st Place Milestone Cards */}

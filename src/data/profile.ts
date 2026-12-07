@@ -16,6 +16,8 @@ export interface SocialProfile {
 
 export interface ProfileConfig {
   brandName: string;
+  /** Nome profissional exibido junto à foto de perfil. */
+  engineerName: string;
   domain: string;
   tagline: string;
   location: string;
@@ -29,6 +31,7 @@ export interface ProfileConfig {
 
 export const PROFILE: ProfileConfig = {
   brandName: 'Hiperestática',
+  engineerName: 'Eng. Henrique Mota',
   domain: 'hiperestatica.com.br',
   tagline:
     'Engenharia Estrutural de Precisão — Rigor Acadêmico, Experiência Pública e Didática Aplicada.',
@@ -37,8 +40,8 @@ export const PROFILE: ProfileConfig = {
     'Engenheiro Civil (UFAM) • Analista da SEMED Manaus • Mestrado em Estruturas (UFAM)',
   creaPlaceholder: 'Engenharia Civil • Registro Profissional CREA-AM',
   social: {
-    instagramHandle: '@engenheiroestrutural',
-    instagramUrl: 'https://instagram.com/engenheiroestrutural',
+    instagramHandle: '@engenhariaestrutural',
+    instagramUrl: 'https://instagram.com/engenhariaestrutural',
     whatsappHandle: '@engenheiroestrutural',
     whatsappPhone: '',
     youtubeHandle: '@engenheirodeestruturas',

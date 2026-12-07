@@ -1,185 +1,107 @@
-import { ArrowUpRight, Instagram, MapPin, MessageCircle, ShieldCheck, Youtube } from 'lucide-react';
+import { Instagram, MapPin, MessageCircle, Youtube } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import { NAV_TABS, tabHref, type TabId } from '../navigation';
+import { BrandMark } from './Navbar';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate: (tab: TabId) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const whatsappHref = PROFILE.social.whatsappPhone
     ? `https://wa.me/${PROFILE.social.whatsappPhone}`
-    : '#diagnostico';
+    : '#servicos';
+  const whatsappIsExternal = Boolean(PROFILE.social.whatsappPhone);
+
+  const socials = [
+    { label: 'Instagram', handle: PROFILE.social.instagramHandle, href: PROFILE.social.instagramUrl, icon: Instagram, external: true },
+    { label: 'YouTube', handle: PROFILE.social.youtubeHandle, href: PROFILE.social.youtubeUrl, icon: Youtube, external: true },
+    { label: 'WhatsApp', handle: PROFILE.social.whatsappHandle, href: whatsappHref, icon: MessageCircle, external: whatsappIsExternal },
+  ];
 
   return (
-    <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* Brand & credentials summary */}
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900">
-                <svg
-                  viewBox="0 0 32 32"
-                  className="h-6 w-6"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M7 25V7H10.2V14.2H21.8V7H25V25H21.8V17.4H10.2V25H7Z"
-                    fill="#F8FAFC"
-                  />
-                  <path
-                    d="M10.2 15.8C13.5 19.6 18.5 19.6 21.8 15.8"
-                    stroke="#2563EB"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="8.6" cy="15.8" r="1.8" fill="#F59E0B" />
-                  <circle cx="23.4" cy="15.8" r="1.8" fill="#F59E0B" />
-                </svg>
+    <footer className="border-t border-slate-800 bg-slate-950 text-slate-400">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          {/* Marca */}
+          <div className="max-w-sm">
+            <a
+              href={tabHref('inicio')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('inicio');
+              }}
+              aria-label={`${PROFILE.brandName} — Ir para o início`}
+              className="group inline-flex items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 transition-colors group-hover:border-amber-500/60">
+                <BrandMark />
               </span>
               <div>
-                <p className="font-display text-lg font-bold tracking-tight text-white">
-                  {PROFILE.brandName}
-                </p>
-                <p className="font-mono text-xs text-blue-400">{PROFILE.domain}</p>
+                <p className="font-display text-base font-bold tracking-tight text-white">{PROFILE.brandName}</p>
+                <p className="font-mono text-[11px] text-slate-500">{PROFILE.engineerName}</p>
               </div>
-            </div>
-
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
-              {PROFILE.tagline}
+            </a>
+            <p className="mt-3 flex items-center gap-2 text-xs">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
+              Manaus, AM • Atendimento presencial e remoto
             </p>
-
-            <div className="mt-5 space-y-2 text-xs text-slate-400">
-              <p className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                <span>{PROFILE.roleHeadline}</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-blue-400" aria-hidden="true" />
-                <span>{PROFILE.location}</span>
-              </p>
-              <p className="font-mono text-[11px] text-slate-500">{PROFILE.creaPlaceholder}</p>
-            </div>
           </div>
 
-          {/* Navigation links */}
-          <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs font-semibold tracking-widest text-slate-400 uppercase">
-              Navegação Técnica
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <a href="#credenciais" className="text-slate-300 transition-colors hover:text-white">
-                  01 // Credenciais &amp; 1º Lugares
-                </a>
-              </li>
-              <li>
-                <a href="#servicos" className="text-slate-300 transition-colors hover:text-white">
-                  02 // Laudos, Consultoria &amp; Ensino
-                </a>
-              </li>
-              <li>
-                <a href="#laboratorio" className="text-slate-300 transition-colors hover:text-white">
-                  03 // Laboratório Hiperestático
-                </a>
-              </li>
-              <li>
-                <a href="#conteudo" className="text-slate-300 transition-colors hover:text-white">
-                  04 // Conteúdo &amp; Canais Oficiais
-                </a>
-              </li>
-              <li>
-                <a href="#diagnostico" className="text-slate-300 transition-colors hover:text-white">
-                  05 // Diagnóstico &amp; Atendimento
-                </a>
-              </li>
+          {/* Abas */}
+          <nav aria-label="Navegação do rodapé">
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
+              {NAV_TABS.map((tab) => (
+                <li key={tab.id}>
+                  <a
+                    href={tabHref(tab.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(tab.id);
+                    }}
+                    className="transition-colors hover:text-amber-300"
+                  >
+                    {tab.label}
+                  </a>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Official Channels */}
-          <div className="lg:col-span-4">
-            <h2 className="font-mono text-xs font-semibold tracking-widest text-slate-400 uppercase">
-              Canais Oficiais
-            </h2>
-            <div className="mt-4 space-y-3">
-              <a
-                href={PROFILE.social.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm transition-colors hover:border-blue-500/60 hover:bg-slate-900"
-              >
-                <span className="flex items-center gap-3">
-                  <Instagram className="h-4 w-4 text-blue-400" aria-hidden="true" />
-                  <span>
-                    <span className="block font-medium text-white">Instagram</span>
-                    <span className="font-mono text-xs text-slate-400">
-                      {PROFILE.social.instagramHandle}
-                    </span>
-                  </span>
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-slate-500" aria-hidden="true" />
-              </a>
-
-              <a
-                href={PROFILE.social.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm transition-colors hover:border-blue-500/60 hover:bg-slate-900"
-              >
-                <span className="flex items-center gap-3">
-                  <Youtube className="h-4 w-4 text-amber-400" aria-hidden="true" />
-                  <span>
-                    <span className="block font-medium text-white">YouTube</span>
-                    <span className="font-mono text-xs text-slate-400">
-                      {PROFILE.social.youtubeHandle}
-                    </span>
-                  </span>
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-slate-500" aria-hidden="true" />
-              </a>
-
-              <a
-                href={whatsappHref}
-                target={PROFILE.social.whatsappPhone ? '_blank' : undefined}
-                rel={PROFILE.social.whatsappPhone ? 'noopener noreferrer' : undefined}
-                className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm transition-colors hover:border-emerald-500/60 hover:bg-slate-900"
-              >
-                <span className="flex items-center gap-3">
-                  <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                  <span>
-                    <span className="block font-medium text-white">WhatsApp Direto</span>
-                    <span className="font-mono text-xs text-slate-400">
-                      {PROFILE.social.whatsappHandle}
-                    </span>
-                  </span>
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-slate-500" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+          {/* Redes */}
+          <ul className="flex items-center gap-2">
+            {socials.map(({ label, handle, href, icon: Icon, external }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  onClick={
+                    external
+                      ? undefined
+                      : (e) => {
+                          e.preventDefault();
+                          onNavigate('servicos');
+                        }
+                  }
+                  aria-label={`${label} ${handle}`}
+                  title={`${label} ${handle}`}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-300 transition-colors hover:border-amber-500/60 hover:text-amber-300"
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Technical disclaimer & configuration note */}
-        <div className="mt-12 rounded-xl border border-slate-800/90 bg-slate-900/50 p-4 text-xs leading-relaxed text-slate-400">
+        <div className="mt-8 flex flex-col gap-2 border-t border-slate-800/80 pt-5 text-[11px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            <strong className="font-semibold text-slate-200">Aviso Técnico:</strong> O Laboratório
-            Hiperestático interativo tem finalidade demonstrativa, didática e de pré-análise
-            elástica linear. O dimensionamento definitivo, verificação de estados limites (ELU/ELS)
-            e emissão de laudos ou projetos estruturais exigem análise específica em conformidade
-            com as normas da ABNT (NBR 6118, NBR 6120, NBR 16747) e emissão de ART por profissional
-            habilitado.
+            © {currentYear} {PROFILE.brandName} • {PROFILE.domain}
           </p>
-          <p className="mt-2 font-mono text-[11px] text-slate-500">
-            Dados institucionais, registro CREA e número de redirecionamento direto do WhatsApp
-            centralizados em <code className="text-slate-300">src/data/profile.ts</code>.
-          </p>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>
-            © {currentYear} {PROFILE.brandName} ({PROFILE.domain}). Todos os direitos reservados.
-          </p>
-          <p className="font-mono text-[11px] text-slate-500">
-            ENGENHARIA ESTRUTURAL • MANAUS/AM • BRASIL
+          <p className="max-w-xl sm:text-right">
+            Ferramentas com finalidade didática e de pré-análise. Projetos e laudos exigem ART de profissional habilitado (NBR 6118).
           </p>
         </div>
       </div>

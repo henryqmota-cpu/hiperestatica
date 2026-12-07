@@ -347,7 +347,7 @@ export function BeamLabSection({ onRequestConsult }: BeamLabSectionProps) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-amber-400">
-              03 // LABORATÓRIO HIPERESTÁTICO INTERATIVO
+              LABORATÓRIO HIPERESTÁTICO INTERATIVO
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
               Análise Analítica de Vigas em Tempo Real

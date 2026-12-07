@@ -1,59 +1,45 @@
-import { useCallback, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import type { ServiceId } from './data/profile';
-import { BeamLabSection } from './features/beam-solver/BeamLabSection';
-import { DiagnosticSection } from './features/triage/DiagnosticSection';
-import { ContentHubSection } from './sections/ContentHubSection';
-import { CredentialsSection } from './sections/CredentialsSection';
-import { HeroSection } from './sections/HeroSection';
-import { ServicesSection } from './sections/ServicesSection';
+import { DEFAULT_TAB, TABS, useActiveTab, type TabId, type PageProps } from './navigation';
+import { AboutPage } from './pages/AboutPage';
+import { CoursesPage } from './pages/CoursesPage';
+import { HomePage } from './pages/HomePage';
+import { NewsPage } from './pages/NewsPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { SoftwarePage } from './pages/SoftwarePage';
+import { useEffect, type ComponentType } from 'react';
+import { PROFILE } from './data/profile';
+
+const PAGES: Record<TabId, ComponentType<PageProps>> = {
+  inicio: HomePage,
+  noticias: NewsPage,
+  cursos: CoursesPage,
+  softwares: SoftwarePage,
+  servicos: ServicesPage,
+  sobre: AboutPage,
+};
 
 export default function App() {
-  const [selectedService, setSelectedService] = useState<ServiceId | undefined>(undefined);
-  const [prefilledContext, setPrefilledContext] = useState<string>('');
+  const [activeTab, navigate] = useActiveTab();
+  const ActivePage = PAGES[activeTab];
 
-  const scrollToDiagnostic = useCallback(() => {
-    const target = document.getElementById('diagnostico');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
-
-  const handleSelectService = useCallback(
-    (serviceId: ServiceId) => {
-      setSelectedService(serviceId);
-      scrollToDiagnostic();
-    },
-    [scrollToDiagnostic],
-  );
-
-  const handleRequestConsult = useCallback(
-    (contextSummary: string) => {
-      setSelectedService('consultoria');
-      setPrefilledContext(contextSummary);
-      scrollToDiagnostic();
-    },
-    [scrollToDiagnostic],
-  );
+  useEffect(() => {
+    const label = TABS.find((t) => t.id === activeTab)?.label;
+    document.title =
+      activeTab === DEFAULT_TAB || !label
+        ? `${PROFILE.brandName} — ${PROFILE.engineerName}`
+        : `${label} | ${PROFILE.brandName}`;
+  }, [activeTab]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-900">
-      <Navbar />
+    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+      <Navbar activeTab={activeTab} onNavigate={navigate} />
 
-      <main className="pt-18">
-        <HeroSection onNavigateToService={handleSelectService} />
-        <CredentialsSection />
-        <ServicesSection onSelectService={handleSelectService} />
-        <BeamLabSection onRequestConsult={handleRequestConsult} />
-        <ContentHubSection />
-        <DiagnosticSection
-          selectedService={selectedService}
-          prefilledContext={prefilledContext}
-        />
+      <main className="flex-1 pt-16">
+        <ActivePage key={activeTab} onNavigate={navigate} />
       </main>
 
-      <Footer />
+      <Footer onNavigate={navigate} />
     </div>
   );
 }
