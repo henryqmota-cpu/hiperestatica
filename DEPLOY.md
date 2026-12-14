@@ -84,4 +84,4 @@ Os artefatos estáticos serão gerados em `dist/`.
 - [ ] Confirmar HTTPS ativo em `https://hiperestatica.com.br`
 - [ ] Confirmar redirecionamento de `www.hiperestatica.com.br` para `https://hiperestatica.com.br`
 - [ ] Testar o Laboratório Hiperestático e o Diagnóstico Guiado em desktop e celular
-- [ ] Validar os links oficiais (`@engenheiroestrutural` no Instagram/WhatsApp e `@engenheirodeestruturas` no YouTube)
+- [ ] Validar os links oficiais (`@engenhariaestrutural` no Instagram e no YouTube; WhatsApp `@engenheiroestrutural`)

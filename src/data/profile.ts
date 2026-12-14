@@ -44,7 +44,7 @@ export const PROFILE: ProfileConfig = {
     instagramUrl: 'https://instagram.com/engenhariaestrutural',
     whatsappHandle: '@engenheiroestrutural',
     whatsappPhone: '',
-    youtubeHandle: '@engenheirodeestruturas',
-    youtubeUrl: 'https://youtube.com/@engenheirodeestruturas',
+    youtubeHandle: '@engenhariaestrutural',
+    youtubeUrl: 'https://youtube.com/@engenhariaestrutural',
   },
 };

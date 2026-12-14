@@ -66,6 +66,11 @@ export function Footer({ onNavigate }: FooterProps) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="/blog/" className="transition-colors hover:text-amber-300">
+                  Blog
+                </a>
+              </li>
             </ul>
           </nav>
 
