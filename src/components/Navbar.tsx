@@ -90,6 +90,14 @@ export function Navbar({ activeTab, onNavigate }: NavbarProps) {
                 </li>
               );
             })}
+            <li>
+              <a
+                href="/blog/"
+                className="relative block rounded-md px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-900/70 hover:text-white focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none"
+              >
+                Blog
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -133,6 +141,14 @@ export function Navbar({ activeTab, onNavigate }: NavbarProps) {
                 </li>
               );
             })}
+            <li>
+              <a
+                href="/blog/"
+                className="flex items-center justify-between rounded-lg border-l-2 border-transparent px-3 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-900 hover:text-white"
+              >
+                Blog
+              </a>
+            </li>
           </ul>
         </nav>
       )}
