@@ -10,7 +10,7 @@
  * da Vercel. O frontmatter aceito é um subconjunto simples de YAML
  * (chave: valor, listas inline [a, b] ou listas com "- item").
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -606,7 +606,17 @@ if (!CHECK_ONLY) {
     process.exit(1);
   }
   const blogDir = join(DIST_DIR, 'blog');
-  rmSync(blogDir, { recursive: true, force: true });
+  // Remove apenas as páginas geradas em builds anteriores, preservando os
+  // assets dos artigos (imagens em public/blog/<slug>/, copiados pelo Vite).
+  const cleanGeneratedPages = (dir) => {
+    if (!existsSync(dir)) return;
+    for (const entry of readdirSync(dir)) {
+      const path = join(dir, entry);
+      if (statSync(path).isDirectory()) cleanGeneratedPages(path);
+      else if (entry === 'index.html') rmSync(path);
+    }
+  };
+  cleanGeneratedPages(blogDir);
   mkdirSync(blogDir, { recursive: true });
   writeFileSync(join(blogDir, 'index.html'), renderIndex(published));
   for (const post of published) {

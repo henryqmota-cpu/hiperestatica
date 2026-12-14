@@ -35,6 +35,12 @@ páginas estáticas em `/blog/` e `/blog/<slug>/`, além de `sitemap.xml` e
 - **Data** no formato `AAAA-MM-DD`, nunca no futuro para artigo
   publicado. Ao revisar um artigo antigo, preencha `updated`.
 - **Capa** é opcional; se usar, `coverAlt` é obrigatório.
+- **Imagens do corpo** ficam em `public/blog/<slug>/` (SVG ou foto) e são
+  referenciadas no Markdown como `![texto alternativo](/blog/<slug>/arquivo.svg)`,
+  seguidas de uma legenda em itálico (`*Figura 1 — ...*`). Prefira
+  ilustrações próprias ou imagens com licença livre; não copie figuras de
+  livros e artigos sem autorização. Identifique ilustrações esquemáticas
+  como tal na legenda.
 
 ## Frontmatter
 

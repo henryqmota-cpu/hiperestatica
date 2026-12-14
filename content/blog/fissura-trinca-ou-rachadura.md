@@ -29,6 +29,10 @@ Não existe uma única tabela universal adotada por todo mundo, e é por isso qu
 
 Outras referências deslocam um pouco esses limites. Na literatura técnica há escalas que tratam aberturas abaixo de 0,20 mm como microfissuras, por exemplo. O ponto importante é outro: **a classificação nomeia a abertura; ela não sentencia a gravidade**. Em elemento de concreto armado, aliás, o termo técnico continua sendo "fissura" mesmo quando a abertura passa de 1 mm — o que muda é a avaliação do caso.
 
+![Escala de classificação das aberturas: fissura até 0,50 mm, trinca até 1,00 mm, rachadura até 5,00 mm, fenda até 10,00 mm e brecha acima de 10,00 mm](/blog/fissura-trinca-ou-rachadura/escala-aberturas.svg)
+
+*Figura 1 — Classificação das aberturas pela largura, conforme o IBAPE-MG 003/2014. Ilustração esquemática da Hiperestática; larguras fora de escala.*
+
 ## E os limites da NBR 6118, servem como régua de emergência?
 
 Não diretamente. A ABNT NBR 6118, norma de projeto de estruturas de concreto, controla a abertura característica das fissuras em serviço em função da classe de agressividade ambiental: em linhas gerais, limites de 0,4 mm, 0,3 mm ou 0,2 mm conforme o ambiente fica mais agressivo. É um critério de **projeto**, pensado sobretudo para proteger as armaduras contra a corrosão ao longo da vida útil da estrutura.
@@ -45,9 +49,17 @@ Antes de pensar em reparo, um engenheiro tenta responder a cinco perguntas. Voc�
 4. **Está ativa ou estabilizada?** Abertura que cresce, alonga ou reaparece depois do reparo indica que a causa continua atuando. Tratar a superfície sem tratar a causa só esconde o sintoma — e apaga a evidência.
 5. **O que vem junto?** Umidade, infiltração, eflorescência, desplacamento do concreto, armadura exposta, piso desnivelado, porta ou janela emperrando, deformação visível. A companhia da fissura costuma dizer mais que a largura dela.
 
+![Dois padrões de fissuração em parede: diagonais saindo dos cantos de uma janela e rede fina de fissuras em mapa no revestimento](/blog/fissura-trinca-ou-rachadura/padroes-parede.svg)
+
+*Figura 2 — Padrões frequentes em paredes. À esquerda, diagonais nos cantos da abertura; à direita, rede fina em mapa, comum na retração do revestimento. Ilustração esquemática da Hiperestática.*
+
 ## Causas mais comuns
 
 As hipóteses que um diagnóstico costuma investigar, sem ordem de gravidade, incluem retração de argamassa e de concreto, movimentação térmica, recalque diferencial das fundações, sobrecarga ou mudança de uso sem verificação estrutural, corrosão de armaduras, infiltrações persistentes e falhas de execução ou de detalhamento, como a falta de vergas e contravergas em aberturas de alvenaria. Em Manaus, o clima úmido e as chuvas intensas aceleram dois desses mecanismos: a entrada de água e a corrosão. Fachadas, marquises, lajes de cobertura e reservatórios merecem atenção redobrada por aqui.
+
+![Pilar de concreto com fissura longitudinal, mancha de ferrugem, desplacamento do cobrimento e armadura exposta, com seção transversal esquemática mostrando a corrosão das barras](/blog/fissura-trinca-ou-rachadura/trinca-pilar.svg)
+
+*Figura 3 — Fissura longitudinal em pilar acompanhada de ferrugem e desplacamento: conjunto que levanta a hipótese de corrosão da armadura. Ilustração esquemática da Hiperestática.*
 
 Repare que causas muito diferentes produzem desenhos parecidos. É por isso que foto por aplicativo de mensagem orienta a urgência, mas não fecha diagnóstico.
 
@@ -58,6 +70,10 @@ Repare que causas muito diferentes produzem desenhos parecidos. É por isso que 
 - **Não tampe com massa corrida para "resolver".** Além de não tratar a causa, você apaga o histórico de evolução que o engenheiro usaria.
 - **Reúna o histórico:** idade do imóvel, reformas recentes, vazamentos, obras vizinhas, retirada de paredes, troca de caixa-d'água ou instalação de equipamentos pesados.
 - **Não remova nem fure** viga, pilar ou laje para "investigar" por conta própria.
+
+![Representação de um fissurômetro, régua comparadora com linhas de referência de 0,1 a 2,0 mm, ao lado de uma trinca em parede ampliada por lupa](/blog/fissura-trinca-ou-rachadura/fissurometro.svg)
+
+*Figura 4 — Fissurômetro de comparação: as linhas de referência são encostadas na abertura para estimar sua espessura. Ilustração esquemática da Hiperestática.*
 
 ## Sinais que pedem avaliação sem esperar
 
